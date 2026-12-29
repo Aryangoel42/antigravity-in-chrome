@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.*
+*.log
+*.bak*
+.DS_Store
+Thumbs.db
+brag-output/composition/.hyperframes/
+brag-output/composition/node_modules/

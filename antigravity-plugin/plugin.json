@@ -1,0 +1,12 @@
+{
+  "name": "antigravity-chrome",
+  "displayName": "Antigravity in Chrome",
+  "version": "1.0.0",
+  "description": "Connect Antigravity directly to your live, logged-in Google Chrome browser tabs via the Antigravity in Chrome MV3 Side Panel extension.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "List my open Chrome tabs and summarize the active page",
+    "Inspect console errors and failed network requests on my active Chrome tab",
+    "Take a screenshot of my current Chrome tab and help debug the layout"
+  ]
+}

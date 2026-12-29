@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Antigravity in Chrome</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo-dot" id="status-dot" title="Bridge connection status"></div>
+          <div class="brand-text">
+            <span class="brand-title">Antigravity</span>
+            <span class="brand-sub" id="status-label">Offline</span>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="mcp-pill hidden" id="mcp-pill" title="Antigravity MCP clients connected">MCP · 0</span>
+          <select id="permission-select" class="perm-select" title="Action permission mode">
+            <option value="ask_all">Ask Every</option>
+            <option value="ask_risky" selected>Ask Risky</option>
+            <option value="auto">Autonomous</option>
+          </select>
+          <button id="btn-reset" class="icon-btn" title="New chat">↺</button>
+          <button id="btn-settings" class="icon-btn" title="Settings">⚙</button>
+        </div>
+      </header>
+
+      <section class="context-bar">
+        <div class="context-chips" id="context-chips">
+          <span class="chip chip-active" id="active-tab-chip">Loading active tab…</span>
+        </div>
+        <button id="btn-tabs" class="mini-btn" type="button">+ Tabs</button>
+      </section>
+
+      <div id="tab-picker" class="drawer hidden">
+        <div class="drawer-header">
+          <span>Pin tabs or groups as context</span>
+          <button id="btn-tabs-refresh" class="mini-btn" type="button">Refresh</button>
+        </div>
+        <div id="tab-picker-list" class="tab-picker-list"></div>
+      </div>
+
+      <div id="settings-drawer" class="drawer hidden">
+        <div class="drawer-header">
+          <span>Connection &amp; Agent Settings</span>
+          <button id="btn-settings-close" class="mini-btn" type="button">Done</button>
+        </div>
+        <div class="settings-body">
+          <label class="field">
+            <span>Local Hub Port</span>
+            <input id="input-port" type="number" value="47821" min="1024" max="65535" />
+          </label>
+          <label class="field">
+            <span>Pairing Token (from <code>npm run hub</code> or <code>npm run token</code>)</span>
+            <input id="input-token" type="password" placeholder="Paste 48-char pairing token" />
+          </label>
+          <button id="btn-connect" class="primary-btn full-width" type="button">Save &amp; Connect Hub</button>
+
+          <hr class="divider" />
+
+          <label class="field">
+            <span>Side Panel Agent Backend</span>
+            <select id="select-backend">
+              <option value="auto">Auto (agy → SDK → Gemini API)</option>
+              <option value="agy">Antigravity CLI (agy)</option>
+              <option value="sdk">Antigravity Python SDK</option>
+              <option value="gemini">Gemini API (Direct Agent Loop)</option>
+            </select>
+          </label>
+          <div id="backend-status-row" class="backend-status"></div>
+
+          <label class="field">
+            <span>Gemini Model (for Direct API mode)</span>
+            <input id="input-model" type="text" value="gemini-2.5-flash" placeholder="gemini-2.5-flash" />
+          </label>
+          <label class="field">
+            <span>GEMINI_API_KEY (saved locally on your machine)</span>
+            <input id="input-apikey" type="password" placeholder="Optional if using agy CLI or env var" />
+          </label>
+          <label class="field">
+            <span>Allowed Local Upload Folders (one folder path per line; leave empty to approve any path)</span>
+            <textarea
+              id="input-upload-dirs"
+              rows="2"
+              placeholder="C:\Users\You\Desktop\uploads"
+            ></textarea>
+          </label>
+          <div class="btn-row">
+            <button id="btn-save-agent" class="primary-btn" type="button">Save Agent Config</button>
+            <button id="btn-detach" class="secondary-btn" type="button">Detach All Tabs</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="approval-banner" class="approval-banner hidden"></div>
+
+      <main id="messages" class="messages">
+        <div class="empty-state" id="empty-state">
+          <div class="empty-hero">✦</div>
+          <h2>Antigravity in Chrome</h2>
+          <p>
+            Chat with your live Chrome tabs, inspect console &amp; network errors, automate forms,
+            or let Antigravity App/CLI drive this browser via MCP.
+          </p>
+          <div class="starter-grid">
+            <button class="starter-btn" data-prompt="Summarize this page and list key links or actions.">
+              Summarize this page
+            </button>
+            <button class="starter-btn" data-prompt="Check the console logs and failed network requests on this tab and diagnose any errors.">
+              Inspect console &amp; network
+            </button>
+            <button class="starter-btn" data-prompt="Take a snapshot of interactive elements on this page and tell me what forms or controls are available.">
+              Map page controls
+            </button>
+            <button class="starter-btn" data-prompt="Compare the open tabs I pinned in context and summarize the differences.">
+              Compare pinned tabs
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <div id="toast" class="toast hidden"></div>
+
+      <footer class="composer">
+        <textarea
+          id="prompt-input"
+          rows="1"
+          placeholder="Ask Antigravity about this tab or tell it what to do…"
+        ></textarea>
+        <button id="btn-send" class="send-btn" type="button" title="Send">➤</button>
+        <button id="btn-stop" class="stop-btn hidden" type="button" title="Stop">■</button>
+      </footer>
+    </div>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>

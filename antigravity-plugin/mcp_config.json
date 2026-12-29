@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "antigravity-chrome": {
+      "command": "node",
+      "args": [
+        "<PATH_TO_REPO>/bridge/src/mcp-server.js",
+        "--client-name",
+        "Antigravity"
+      ]
+    }
+  }
+}
