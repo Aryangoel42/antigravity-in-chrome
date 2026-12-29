@@ -2,6 +2,12 @@
 
 A **Claude-in-Chrome-style** agentic Chrome Side Panel extension **plus** a live **Antigravity MCP bridge** — zero third-party npm dependencies, built on Node.js ESM and Chrome Manifest V3.
 
+## Demo
+
+[![Antigravity in Chrome launch video](assets/demo-poster.jpg)](https://github.com/Aryangoel42/antigravity-in-chrome/raw/main/assets/demo.mp4)
+
+> Click the preview above or open [`assets/demo.mp4`](assets/demo.mp4) directly to watch the 20s 1080p launch video.
+
 ## What You Get
 
 1. **Chrome Side Panel Agent (inside your regular logged-in Chrome):**
