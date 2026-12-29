@@ -4,9 +4,7 @@ A **Claude-in-Chrome-style** agentic Chrome Side Panel extension **plus** a live
 
 ## Demo
 
-[![Antigravity in Chrome launch video](assets/demo-poster.jpg)](https://github.com/Aryangoel42/antigravity-in-chrome/raw/main/assets/demo.mp4)
-
-> Click the preview above or open [`assets/demo.mp4`](assets/demo.mp4) directly to watch the 20s 1080p launch video.
+https://github.com/user-attachments/assets/cc570d8d-ea8b-4aba-b594-ff2cdf4e118b
 
 ## What You Get
 
